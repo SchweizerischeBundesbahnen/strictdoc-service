@@ -38,7 +38,7 @@ test = [
     "pytest-mock==3.17.0",
     "pytest-asyncio==1.5.0",
     "httpx==0.29.0",
-    "coverage==7.17.5",
+    "coverage==7.18.0",
 ]
 
 [tool.uv]
