@@ -341,7 +341,7 @@ wheels = [
 
 [[package]]
 name = "html2pdf4doc"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pypdf" },
@@ -349,9 +349,9 @@ dependencies = [
     { name = "selenium" },
     { name = "webdriver-manager" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/ff/f7e2ed52560549835c941d6783d04c9473ef46b30d7716c52458bcbb0c18/html2pdf4doc-0.1.0.tar.gz", hash = "sha256:4b9f4bf8c4735bf3620944e3aaaebd474441c2437130852a5ed7cb62dc6159a3", size = 63703, upload-time = "2026-11-26T14:20:14.221Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/e6/642d208385ab63d4e929a432c2b31080d4c25dc58bcc0d86260c41e33532/html2pdf4doc-0.1.1.tar.gz", hash = "sha256:33534259bbb076bdf5fb64591ab59876b0c8d26560eb9af8e2ac9947ecacd6f0", size = 64617, upload-time = "2026-12-02T13:39:22.946Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/e2/e7186d195a55313ad6725c4fac8def35ca3d7840e403209f4cac1448d28d/html2pdf4doc-0.1.0-py3-none-any.whl", hash = "sha256:ee5bc3f8baa09c13bfd993c2cd46a7bf42b1d14de99d928e002b8bfb1a4f869a", size = 65761, upload-time = "2026-11-26T14:20:12.789Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/f5/78bf335ec8c593b0632d97f1e86f0718ce91e76166704fb7cc7d370f723b/html2pdf4doc-0.1.1-py3-none-any.whl", hash = "sha256:01a72c4e475cd8c0fb617d7cc4750772d39b99cccc572af8896559bc8a9912c3", size = 66696, upload-time = "2026-12-02T13:39:21.597Z" },
 ]
 
 [[package]]
@@ -1233,7 +1233,7 @@ wheels = [
 
 [[package]]
 name = "strictdoc"
-version = "0.32.4"
+version = "0.33.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1271,9 +1271,9 @@ dependencies = [
     { name = "xlrd" },
     { name = "xlsxwriter" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9d/ac/d422f7cf505a5492ac03fe3143f381733f51f4defc862ceeaaa1fc2c72b8/strictdoc-0.32.4.tar.gz", hash = "sha256:c9f560ba975c9e3df2b1418c67520842d500dbd2e3e276793e441de10ebf3e67", size = 7738573, upload-time = "2026-12-01T10:04:47.24Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/e2/0870a6d7508d2064a57d20769d148f857eb8a26ec819a58becea737551fb/strictdoc-0.33.0.tar.gz", hash = "sha256:ec36de2511e6210c8d91a66e78016ff89686fca84f2754f067d7a38bb323de6e", size = 7751364, upload-time = "2026-12-02T20:04:31.2Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d3/39/9cc4c04294bcd93633a206947ecd97585950ea11752fd18333fe561d50e2/strictdoc-0.32.4-py3-none-any.whl", hash = "sha256:08cb89d0fa21836d889f6eba657f980d89a7e32b35985886832fe1eca1aa1b48", size = 8076743, upload-time = "2026-12-01T10:04:45.411Z" },
+    { url = "https://files.pythonhosted.org/packages/db/88/f28b67ac9f3630923592729ccd2b96e05f29716bccf17d05dc42b4233bc8/strictdoc-0.33.0-py3-none-any.whl", hash = "sha256:251ce19a60b2f23f141b4e7e0f414e74a3a960c0778e03e5848177b5f508e91b", size = 8093147, upload-time = "2026-12-02T20:04:29.541Z" },
 ]
 
 [[package]]
@@ -1313,7 +1313,7 @@ requires-dist = [
     { name = "pathvalidate", specifier = "==3.3.1" },
     { name = "prometheus-client", specifier = "==0.26.0" },
     { name = "prometheus-fastapi-instrumentator", specifier = "==8.1.0" },
-    { name = "strictdoc", specifier = "==0.32.4" },
+    { name = "strictdoc", specifier = "==0.33.0" },
     { name = "urllib3", specifier = "==2.8.0" },
     { name = "uvicorn", specifier = "==0.55.0" },
 ]
