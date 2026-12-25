@@ -30,7 +30,7 @@ dev = [
     "ty==1.4.0",
 ]
 test = [
-    "tox==4.68.4",
+    "tox==4.71.1",
     "tox-uv==1.38.1",
     # for debug source code for pytest --> see tox.ini section [testenv]
     "docker==7.2.0",
