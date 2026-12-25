@@ -13,7 +13,7 @@ dependencies = [
     "fastapi==0.168.4",
     "uvicorn==0.57.0",
     "pathvalidate==3.3.1",
-    "prometheus-client==0.26.0",
+    "prometheus-client==0.27.0",
     "prometheus-fastapi-instrumentator==8.1.1",
     # pinning version to avoid security issues
     "urllib3==2.8.1",
