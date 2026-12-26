@@ -27,7 +27,7 @@ Repository = "https://github.com/SchweizerischeBundesbahnen/strictdoc-service"
 dev = [
     "pre-commit==4.7.0",
     "ruff==0.17.8",
-    "ty==1.4.0",
+    "ty==1.5.0",
 ]
 test = [
     "tox==4.71.1",
