@@ -8,6 +8,8 @@ import sys
 
 import pytest
 
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="uvloop does not support Windows")
+
 
 def test_uvloop_must_be_available() -> None:
     """Test that uvloop is available and can be imported.
