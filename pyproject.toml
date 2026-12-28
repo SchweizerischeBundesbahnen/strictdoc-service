@@ -17,6 +17,10 @@ dependencies = [
     "prometheus-fastapi-instrumentator==8.1.1",
     # pinning version to avoid security issues
     "urllib3==2.8.1",
+    # Patched fork of orjson, which strictdoc requires and which has no fixed release
+    # for CVE-2026-120506, CVE-2026-111182, CVE-2026-111186 and CVE-2026-111189.
+    # The extra redirects "import orjson" to the fork. Fork support ends on 2027-05-31.
+    "meteorjson[orjson]==3.13.0",
 ]
 
 [project.urls]
@@ -47,6 +51,9 @@ package = false
 # strictdoc pins tree-sitter==0.25.2, which has no wheel for Python 3.15.
 # 0.27.0 ships wheels for 3.11 to 3.15. Drop this once strictdoc moves on.
 override-dependencies = ["tree-sitter==0.27.0"]
+# Replaced by meteorjson[orjson] above. Drop both once orjson ships a fix or strictdoc
+# stops requiring it.
+exclude-dependencies = ["orjson"]
 
 [tool.ruff]
 line-length = 240
