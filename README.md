@@ -172,6 +172,14 @@ This service uses **Red Hat Universal Base Image (UBI) 10 Minimal** for optimal 
 
 **Why not Alpine?** While Alpine Linux produces smaller images, it uses musl libc which causes compilation issues with some Python packages (tree-sitter) on arm64 architecture. UBI provides the best balance of size, speed, and compatibility.
 
+### Scanning the image for vulnerabilities
+
+The workflow `.github/workflows/vulnerability-scan.yml` runs grype on the image every day, on pull requests that change the `Dockerfile`, and on demand. It fails on a high or critical finding that has a fix, and uploads these findings to the Security tab and the pull request. Run grype locally to see the others. A scheduled run that fails opens an issue with the `security` label, or comments on the open one.
+
+```bash
+grype strictdoc-service:0.0.0
+```
+
 ### Running the Development Container
 
 To start the Docker container with your custom-built image:
