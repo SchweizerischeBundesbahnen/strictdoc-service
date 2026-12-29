@@ -1,19 +1,56 @@
 ---
 schemaVersion: 2.0.0
 commandTests:
-  - name: Python installation - check that the python binary is in the correct location
+  # UBI micro has no which and no grep: the checks use the builtins of the shell, or Python
+  - name: Python runs from the virtual environment
     command: sh
-    args: ["-c", "command -v python"]
+    args: [-c, command -v python]
     expectedOutput: [/opt/strictdoc/.venv/bin/python]
   - name: Python version is correct
     command: python
     args: [--version]
-    expectedOutput: [Python 3.14.*]
-  - name: Uv version is correct
-    command: uv
-    args: [--version]
-    expectedOutput: [uv 0.*.*]
-  - name: StrictDoc version is correct
+    expectedOutput: [Python 3.15.*]
+  - name: The image is UBI 10
+    command: python
+    args: [-c, 'import platform; r = platform.freedesktop_os_release(); print(r["ID"], r["VERSION_ID"])']
+    expectedOutput: [rhel 10\.]
+  # A missing system library shows up here
+  - name: The app and StrictDoc load
+    command: python
+    args: [-c, 'import app.strictdoc_controller; print("loaded")']
+    expectedOutput: [loaded]
+  - name: The strictdoc command runs
     command: strictdoc
     args: [--version]
-    expectedOutput: [0.10.*]
+    expectedOutput: ['\d+\.\d+\.\d+']
+  - name: The healthcheck binary runs
+    command: container-healthcheck
+    args: [--version]
+    exitCode: 0
+  # The service user cannot write it, so without it each start of Python compiles the standard library again
+  - name: The standard library is compiled
+    command: python
+    args: [-c, 'import argparse, os; from importlib.util import cache_from_source; print(os.path.exists(cache_from_source(argparse.__file__)))']
+    expectedOutput: ['True']
+  # Python and the venv are built in a stage of their own
+  - name: The image has no package manager, no uv, no curl and no compiler
+    command: python
+    args: [-c, 'import shutil, sys; sys.exit(", ".join(t for t in ("dnf", "microdnf", "rpm", "uv", "pip", "curl", "gcc") if shutil.which(t)) or None)']
+    exitCode: 0
+  - name: The dev and test tools are not installed
+    command: python
+    args: [-c, 'import importlib.util, sys; sys.exit(any(importlib.util.find_spec(m) for m in ("tox", "pytest", "ruff", "ty", "pre_commit")))']
+    exitCode: 0
+  - name: The service does not run as root
+    command: python
+    args: [-c, 'import os; print(os.getuid(), os.getgid())']
+    expectedOutput: [1000 1000]
+  - name: The service user writes to /tmp/strictdoc and not to the code
+    command: python
+    args: [-c, 'import os; print(os.access("/tmp/strictdoc", os.W_OK), os.access("/opt/strictdoc", os.W_OK))']
+    expectedOutput: [True False]
+  # Without them every https request of the service fails
+  - name: Python finds the CA certificates of the image
+    command: python
+    args: [-c, 'import ssl; print(len(ssl.create_default_context().get_ca_certs()) > 50)']
+    expectedOutput: ['True']

@@ -17,7 +17,7 @@ services:
     networks:
       - monitoring
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9083/version"]
+      test: ["CMD", "container-healthcheck", "--path", "/version"]
       interval: 10s
       timeout: 5s
       retries: 3

@@ -18,7 +18,7 @@ Built on **Red Hat Universal Base Image (UBI)** for enterprise-grade security, s
 ## Features
 
 - Simple REST API to access [StrictDoc](https://github.com/strictdoc-project/strictdoc) (version pinned in `pyproject.toml`)
-- **Red Hat UBI 10 base image** - Enterprise-grade security and OpenShift compatibility
+- **Red Hat UBI 10 micro base image** - No package manager in the runtime, OpenShift compatible
 - **Fast builds** - Pre-compiled wheels, millisecond dependency installation with uv
 - **Prometheus metrics** - Built-in monitoring with dedicated metrics endpoint (port 9183)
 - Compatible with amd64 (x86-64-v3 CPU required) and arm64 architectures
@@ -148,29 +148,30 @@ See [tests/README.md](tests/README.md) for detailed test organization and instru
 
 ### Building the Docker Image
 
-**IMPORTANT:** Always use Docker BuildKit for optimal build performance:
-
 ```bash
-# Enable BuildKit for cache mount support (REQUIRED)
-DOCKER_BUILDKIT=1 docker build \
+docker build \
   --build-arg APP_IMAGE_VERSION=0.0.0 \
   --tag strictdoc-service:0.0.0 .
 ```
 
 Replace 0.0.0 with the desired version number.
 
-#### About the Base Image
+#### About the base image
 
-This service uses **Red Hat Universal Base Image (UBI) 10 Minimal** for optimal performance and compatibility:
+The image is based on Red Hat UBI 10 micro. The runtime has no package manager, no uv and no curl. The system packages come from the full UBI image in a build stage of their own, Python (version from `.tool-versions`) and the dependencies in another. The service runs as uid 1000 and writes only below `/tmp`, so the container can run with a read-only root file system and a tmpfs at `/tmp`.
 
-- **Image size**: ~604MB (optimized for enterprise deployment)
-- **Python installation**: Python 3.13 via uv (installed to `/opt/python` for non-root access)
-- **Dependency management**: Ultra-fast installation with pre-compiled wheels (milliseconds vs minutes)
-- **Security**: Regular security updates from Red Hat, enterprise-grade support
-- **Compatibility**: OpenShift ready, glibc-based for maximum package compatibility
-- **CPU**: on amd64, UBI 10 requires an x86-64-v3 CPU (AVX2). Check with `/lib64/ld-linux-x86-64.so.2 --help | grep supported`
+On amd64, UBI 10 needs a CPU with x86-64-v3 support (AVX2, roughly Intel Haswell or AMD Excavator and newer). On an older CPU, or in a VM that hides these features, the container stops with `Fatal glibc error: CPU does not support x86-64-v3`.
 
-**Why not Alpine?** While Alpine Linux produces smaller images, it uses musl libc which causes compilation issues with some Python packages (tree-sitter) on arm64 architecture. UBI provides the best balance of size, speed, and compatibility.
+Alpine does not work: see [docs/alpine-not-supported.md](docs/alpine-not-supported.md).
+
+#### Healthcheck
+
+The image checks its own health with the static binary of [intechcore/container-healthcheck](https://github.com/intechcore/container-healthcheck), which asks `/version` on the port in `PORT`. A healthcheck of your own that calls `curl` in the container no longer works. Use this instead:
+
+```yaml
+healthcheck:
+  test: ["CMD", "container-healthcheck", "--path", "/version"]
+```
 
 ### Scanning the image for vulnerabilities
 
