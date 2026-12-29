@@ -39,9 +39,15 @@ jobs:
         with:
           enable-cache: true
       - name: 🧱 Install dependencies
-        run: uv sync --all-groups
+        run: uv sync --all-groups --locked
       - name: 🧪 Run tests
         run: uv run tox
+      - name: 🧱 Build the image
+        run: docker build --build-arg APP_IMAGE_VERSION=0.0.0 --tag service:test .
+      - name: 🧪 Container structure test
+        uses: docker://ghcr.io/googlecontainertools/container-structure-test:1.22.1@sha256:710da3ca8ed29a42423315592f74f02df4e3d2ba19f1df7257bd481ea75ba5aa
+        with:
+          args: test --image service:test --config tests/container/container-structure-test.yaml
       - name: SonarCloud scan for PR
         uses: sonarsource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079  # v9
         if: github.event_name == 'pull_request'
